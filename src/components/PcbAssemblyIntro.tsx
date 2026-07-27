@@ -537,7 +537,7 @@ export function PcbAssemblyIntro() {
         display: "grid",
         placeItems: "center",
         overflow: "hidden",
-        clipPath: "polygon(12% 0, 100% 0, 88% 100%, 0 100%)",
+        clipPath: "polygon(8.5% 0, 100% 0, 91.5% 100%, 0 100%)",
         background: "#020403",
         color: "#e8f1e9",
         boxShadow: "0 280px 70px rgba(0,0,0,.26)",
@@ -692,7 +692,7 @@ export function PcbAssemblyIntro() {
             </filter>
           </defs>
 
-          <g transform="translate(34 4) skewX(-12) scale(.94 .94)">
+          <g transform="translate(66 4) skewX(-12) scale(.94 .94)">
             <ellipse
               className="pcb-silhouette"
               cx="365"
