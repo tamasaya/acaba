@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Excalidraw } from "@excalidraw/excalidraw";
 import "@excalidraw/excalidraw/index.css";
+import pcbGallery from "./assets/pcb-gallery.png";
 import "./App.css";
 
 const specs = [
@@ -88,6 +89,7 @@ function App() {
   const [faqOpen, setFaqOpen] = useState<number | null>(0);
   const [fileName, setFileName] = useState("");
   const [formMessage, setFormMessage] = useState("");
+  const [orderMode, setOrderMode] = useState<"draw" | "file">("draw");
   const sendForm = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setFormMessage(
@@ -97,7 +99,7 @@ function App() {
 
   return (
     <main>
-      <header className="nav wrap">
+      <header className="nav wrap" style={{ background: "transparent", borderBottomColor: "transparent" }}>
         <a className="logo" href="#top" aria-label="ACABA — на главную">
           <span />
           ACABA
@@ -233,6 +235,15 @@ function App() {
         </div>
       </section>
 
+      <section className="board-gallery wrap" style={{ display: "grid", gridTemplateColumns: "0.8fr 1.2fr", gap: "48px", alignItems: "center", padding: "96px 0" }}>
+        <div style={{ maxWidth: "430px" }}>
+          <p className="eyebrow"><span /> Примеры работ</p>
+          <h2>От простой платы<br />до сложной электроники.</h2>
+          <p>Подбираем технологию под задачу: домашний датчик, промышленный контроллер или устройство, которое выходит в серию.</p>
+        </div>
+        <img src={pcbGallery} alt="Три печатные платы: зелёная, чёрная и синяя" style={{ width: "100%", borderRadius: "12px", border: "1px solid var(--line)" }} />
+      </section>
+
       <section className="process-section" id="process">
         <div className="wrap process-grid">
           <div>
@@ -321,7 +332,11 @@ function App() {
           </p>
         </div>
         <div className="project-tabs">
-          <div className="editor-wrap">
+          <div className="mode-switch" role="tablist" aria-label="Способ добавить проект" style={{ display: "flex", gap: "8px", padding: "5px", background: "var(--canvas)", borderRadius: "999px" }}>
+            <button className={orderMode === "draw" ? "active" : ""} onClick={() => setOrderMode("draw")} role="tab" aria-selected={orderMode === "draw"} style={{ border: 0, borderRadius: "999px", padding: "9px 14px", cursor: "pointer", background: orderMode === "draw" ? "#fff" : "transparent", color: "var(--ink)", fontWeight: 600 }}>Нарисовать схему</button>
+            <button className={orderMode === "file" ? "active" : ""} onClick={() => setOrderMode("file")} role="tab" aria-selected={orderMode === "file"} style={{ border: 0, borderRadius: "999px", padding: "9px 14px", cursor: "pointer", background: orderMode === "file" ? "#fff" : "transparent", color: "var(--ink)", fontWeight: 600 }}>Загрузить файл</button>
+          </div>
+          {orderMode === "draw" ? <div className="editor-wrap">
             <Excalidraw
               zenModeEnabled={true}
               UIOptions={{
@@ -332,8 +347,7 @@ function App() {
                 },
               }}
             />
-          </div>
-          <label className="upload">
+          </div> : <label className="upload">
             <input
               type="file"
               accept=".zip,.rar,.7z,.pdf,.png,.jpg,.jpeg,.svg"
@@ -346,7 +360,7 @@ function App() {
               {fileName || "Выберите файл, Gerber-архив или изображение"}
             </span>
             <small>ZIP, PDF, PNG, JPG до 20 МБ</small>
-          </label>
+          </label>}
         </div>
         <form className="contact-form" onSubmit={sendForm}>
           <label>
