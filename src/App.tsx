@@ -2,6 +2,8 @@ import { useState, type FormEvent } from "react";
 import { Excalidraw } from "@excalidraw/excalidraw";
 import "@excalidraw/excalidraw/index.css";
 import pcbGallery from "./assets/pcb-gallery.png";
+import { PcbAssemblyIntro } from "./components/PcbAssemblyIntro";
+import { ProjectModeSwitch } from "./components/ProjectModeSwitch";
 import "./App.css";
 
 const specs = [
@@ -42,7 +44,7 @@ const faqs = [
   ],
 ];
 
-function BoardPreview() {
+export function BoardPreview() {
   return (
     <div className="board-card" aria-label="Пример печатной платы">
       <div className="board-toolbar">
@@ -147,7 +149,7 @@ function App() {
             </a>
           </div>
         </div>
-        <BoardPreview />
+        <PcbAssemblyIntro />
       </section>
       <section className="spec-bar wrap" aria-label="Параметры производства">
         {specs.map(([label, value]) => (
@@ -244,6 +246,22 @@ function App() {
         <img src={pcbGallery} alt="Три печатные платы: зелёная, чёрная и синяя" style={{ width: "100%", borderRadius: "12px", border: "1px solid var(--line)" }} />
       </section>
 
+      <section className="section wrap">
+        <p className="eyebrow"><span /> Решения по отраслям</p>
+        <div className="section-intro"><h2>Платы для задач,<br />где важна надёжность.</h2><p>Работаем с командами, которым нужны предсказуемые характеристики, контроль поставки и понятная инженерная коммуникация.</p></div>
+        <div className="features industry-grid">
+          <article className="feature"><span>01</span><h3>Промышленная автоматика</h3><p>Контроллеры, интерфейсные модули и силовая электроника для производства.</p></article>
+          <article className="feature"><span>02</span><h3>Телеком и IoT</h3><p>Компактные многослойные платы для связи, мониторинга и удалённого управления.</p></article>
+          <article className="feature"><span>03</span><h3>Приборостроение</h3><p>Платы для измерительных устройств, лабораторных приборов и прототипов.</p></article>
+        </div>
+      </section>
+
+      <section className="capabilities" style={{ background: "#111", color: "#fff", padding: "96px 0" }}><div className="wrap"><p className="eyebrow"><span /> Технологические возможности</p><h2 style={{ fontSize: "clamp(36px,4vw,56px)", letterSpacing: "-1.8px", lineHeight: 1.08, fontWeight: 500 }}>Параметры, которые<br />можно согласовать с инженером.</h2><div className="capability-table" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", borderTop: "1px solid #464646", marginTop: "48px" }}><div><span>Количество слоёв</span><b>1–16</b></div><div><span>Минимальная линия / зазор</span><b>0,10 / 0,10 мм</b></div><div><span>Финишное покрытие</span><b>HASL, ENIG, OSP</b></div><div><span>Маска</span><b>Зелёная, чёрная, синяя, белая</b></div><div><span>Базовые материалы</span><b>FR-4, алюминий, high-Tg</b></div><div><span>Контроль</span><b>AOI, E-test, визуальная проверка</b></div></div><p className="capability-note" style={{ color: "#b6b6b3", maxWidth: "640px", lineHeight: 1.5, marginTop: "30px" }}>Указанные параметры — ориентир для первой оценки. Для нестандартных требований подготовим отдельный технологический маршрут.</p></div></section>
+
+      <section className="quality wrap" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "80px", padding: "96px 0" }}><div><p className="eyebrow"><span /> Качество</p><h2 style={{ fontSize: "clamp(36px,4vw,56px)", lineHeight: 1.08, letterSpacing: "-1.8px", fontWeight: 500 }}>Контроль — часть процесса, а не последний этап.</h2><p style={{ color: "var(--muted)", lineHeight: 1.5, marginTop: "28px" }}>На каждом заказе фиксируем критичные параметры, проверяем производственные файлы и контролируем плату перед отправкой.</p></div><div className="quality-list"><article><b>01</b><div><h3>DFM-проверка</h3><p>Смотрим зазоры, сверловку, маску и соответствие файлов производственным допускам.</p></div></article><article><b>02</b><div><h3>Оптическая инспекция</h3><p>Сверяем рисунок проводников и контактных площадок с эталонными данными.</p></div></article><article><b>03</b><div><h3>Финальная приёмка</h3><p>Проверяем внешний вид, маркировку, упаковку и комплектность перед отгрузкой.</p></div></article></div></section>
+
+      <section className="section wrap news-section"><p className="eyebrow"><span /> База знаний</p><div className="section-intro"><h2>Полезно до того,<br />как отправить заказ.</h2><p>Короткие материалы для инженеров и команд, которые готовят первую или следующую ревизию платы.</p></div><div className="features"><article className="feature"><span>Гайд</span><h3>Как подготовить Gerber-файлы</h3><p>Чек-лист комплекта, который поможет ускорить проверку заказа.</p><a href="#order">↗</a></article><article className="feature"><span>Материалы</span><h3>FR-4, high-Tg или алюминий</h3><p>Как выбрать основу платы с учётом температуры и механической нагрузки.</p><a href="#order">↗</a></article><article className="feature"><span>Производство</span><h3>От прототипа к серии</h3><p>Что меняется в проекте, когда тираж становится регулярным.</p><a href="#order">↗</a></article></div></section>
+
       <section className="process-section" id="process">
         <div className="wrap process-grid">
           <div>
@@ -332,10 +350,7 @@ function App() {
           </p>
         </div>
         <div className="project-tabs">
-          <div className="mode-switch" role="tablist" aria-label="Способ добавить проект" style={{ display: "flex", gap: "8px", padding: "5px", background: "var(--canvas)", borderRadius: "999px" }}>
-            <button className={orderMode === "draw" ? "active" : ""} onClick={() => setOrderMode("draw")} role="tab" aria-selected={orderMode === "draw"} style={{ border: 0, borderRadius: "999px", padding: "9px 14px", cursor: "pointer", background: orderMode === "draw" ? "#fff" : "transparent", color: "var(--ink)", fontWeight: 600 }}>Нарисовать схему</button>
-            <button className={orderMode === "file" ? "active" : ""} onClick={() => setOrderMode("file")} role="tab" aria-selected={orderMode === "file"} style={{ border: 0, borderRadius: "999px", padding: "9px 14px", cursor: "pointer", background: orderMode === "file" ? "#fff" : "transparent", color: "var(--ink)", fontWeight: 600 }}>Загрузить файл</button>
-          </div>
+          <ProjectModeSwitch value={orderMode} onChange={setOrderMode} />
           {orderMode === "draw" ? <div className="editor-wrap">
             <Excalidraw
               zenModeEnabled={true}
